@@ -24,6 +24,30 @@
           "value": "该公式对定义域内的每个交点数，精确计数缠绕数比交点数少四的连通半曲流。"
         }
       },
+      "review": {
+        "boundary_cases": "At n equal to four the second diagonal first exists, with zero winding and count two. The remainder term covers both parities.",
+        "correspondence": {
+          "conclusion": "The number of connected upper matchings with winding n−4 equals the full second-diagonal polynomial expression divided by two.",
+          "correspondence": "Zero-based relabelling preserves the arch model, the second diagonal sets the winding, and the nonnegative even numerator gives the same value in natural arithmetic.",
+          "definitions": "The ordered vertices, upper perfect matching, lower rainbow, midpoint winding and one-loop condition have the same meaning in the frozen Lean model.",
+          "hypotheses": "All natural sizes n at least four are included. The two matching filters identify what is counted at each size.",
+          "reviewer": "site-review-jNcZM8AdYQ38TOAs34tlUtEaYlFWKNW_28cw_HNG230",
+          "scope": "The claim concerns the second diagonal of A400429, also called A400630. The next two diagonals have different winding deficits.",
+          "source_statement": "OEIS A400429 revision 16, FORMULA, states the second-diagonal conjecture as transcribed in the archive. The later OEIS entry preserves the formula."
+        },
+        "dependencies": "The frozen target imports Mathlib. The OEIS definitions and the elementary indexing and parity identities justify the source correspondence. The solution cites the pinned TrureTuring theorem.",
+        "domains": "Natural n indexes finite ordered sets, upper perfect matchings and their finite cardinality.",
+        "evidence": {
+          "audit_sha256": "cadf55dae329d399064b335ac45a6c5c8f62193908f6c0a51e88b4a0ae9c8986",
+          "owner_pull_request": 1,
+          "proposal_sha256": "efef3a47b0eda98a42cc1b4c6b63ac893bec48cce1c3e226e416abe3b76091fb"
+        },
+        "nonvacuity": "The size bound is inhabited and the OEIS table gives T(4,1) equal to two. Both filters apply to a finite family of mate maps.",
+        "preparer": "site-publication-86a7139283313e33f0d9a2f1ea79b2b7d7427f2a",
+        "reviewer": "site-review-jNcZM8AdYQ38TOAs34tlUtEaYlFWKNW_28cw_HNG230",
+        "source_sha256": "a7365d3863104787d3683143bcdfed561ebf83793d203e0ae31df26285ac440b",
+        "target_digest": "a2734b42ad25f85a67fc6391925cd7d815e1a57fcd9e91de6888d55d8bf86a10"
+      },
       "source": {
         "authors": [
           "Hunter Hogan"
@@ -34,7 +58,7 @@
         "revision": "86a7139283313e33f0d9a2f1ea79b2b7d7427f2a",
         "sha256": "a7365d3863104787d3683143bcdfed561ebf83793d203e0ae31df26285ac440b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a2734b42ad25f85a67fc6391925cd7d815e1a57fcd9e91de6888d55d8bf86a10"
     }
   }

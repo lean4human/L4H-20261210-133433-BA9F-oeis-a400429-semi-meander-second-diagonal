@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Place $2n$ vertices $0,1,\\ldots,2n-1$ on a line in order.",
+      "id": "ordered-upper-matching",
+      "lean_fragment": "structure HoganA400429.UpperMatching (n : ℕ) where\n  mate : Fin (2 * n) → Fin (2 * n)\n  mate_mate : ∀ x, mate (mate x) = x\n  mate_ne : ∀ x, mate x ≠ x\n  noncrossing : ∀ a b : Fin (2 * n), a.val < b.val →\n    b.val < (mate a).val → (mate a).val < (mate b).val → False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lower arches form the fixed rainbow pairing $i\\leftrightarrow 2n-1-i$.",
+      "id": "fixed-lower-rainbow",
+      "lean_fragment": "  ∀ x y : Fin (2 * n),\n    Relation.ReflTransGen (fun x y => M.mate x = y ∨ x.rev = y) x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a noncrossing perfect matching of the vertices by upper arches whose union with the lower arches forms a single loop.",
+      "id": "one-loop",
+      "lean_fragment": "def HoganA400429.UpperMatching.oneLoop {n : ℕ} (M : HoganA400429.UpperMatching n) : Prop :=\n  ∀ x y : Fin (2 * n),\n    Relation.ReflTransGen (fun x y => M.mate x = y ∨ x.rev = y) x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its winding number is the number of upper arches with one endpoint in $0,\\ldots,n-1$ and the other in $n,\\ldots,2n-1$.",
+      "id": "midpoint-winding",
+      "lean_fragment": "def HoganA400429.UpperMatching.winding {n : ℕ} (M : HoganA400429.UpperMatching n) : ℕ :=\n  (Finset.univ.filter fun x : Fin n =>\n    n ≤ (M.mate ⟨x.val, by have := x.isLt; omega⟩).val).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le k\\le\\lfloor n/2\\rfloor$, let $T(n,k)$ count these matchings with winding number $2(k-1)+(n\\bmod 2)$. The second diagonal $D_2(n)=T(n,\\lfloor n/2\\rfloor-1)$ thus counts exactly the matchings of winding number $n-4$.",
+      "id": "second-diagonal",
+      "lean_fragment": "  ∀ n : ℕ, 4 ≤ n →\n    Nat.card {M : {M : HoganA400429.UpperMatching n // M.winding = n - 4} // M.1.oneLoop} =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n\\in\\mathbb{N}$ and $n\\ge 4$. Count matchings on the fixed ordered vertices with the given lower rainbow.",
+      "id": "universal-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 4$,\n$$\nD_2(n)=\\frac{n^2+2n+(n\\bmod 2)-20}{2}.\n$$",
+      "id": "exact-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    Nat.card {M : {M : HoganA400429.UpperMatching n // M.winding = n - 4} // M.1.oneLoop} =\n      (n ^ 2 + 2 * n + n % 2 - 20) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-86a7139283313e33f0d9a2f1ea79b2b7d7427f2a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human target expresses the conjecture in the fixed rainbow arch model. The prepared solution transfers its count to Zhang’s pinned TrureTuring theorem.",
+      "credit": "Hunter Hogan’s OEIS revision 16 states the guess. The archive records an earlier prediction by Di Francesco, Golinelli and Guitter. The later OEIS entry credits Wenlin Zhang for the Lean proof.",
+      "motivation": "The formula gives the exact connected semi-meander count at winding deficit four for every order in the second diagonal.",
+      "statement": "Place $2n$ vertices $0,1,\\ldots,2n-1$ on a line in order. The lower arches form the fixed rainbow pairing $i\\leftrightarrow 2n-1-i$. Choose a noncrossing perfect matching of the vertices by upper arches whose union with the lower arches forms a single loop. Its winding number is the number of upper arches with one endpoint in $0,\\ldots,n-1$ and the other in $n,\\ldots,2n-1$.\n\nFor $1\\le k\\le\\lfloor n/2\\rfloor$, let $T(n,k)$ count these matchings with winding number $2(k-1)+(n\\bmod 2)$. The second diagonal $D_2(n)=T(n,\\lfloor n/2\\rfloor-1)$ thus counts exactly the matchings of winding number $n-4$.\n\nProve that for every integer $n\\ge 4$,\n$$\nD_2(n)=\\frac{n^2+2n+(n\\bmod 2)-20}{2}.\n$$",
+      "title": "OEIS A400429 conjecture on the second semi-meander diagonal"
+    },
+    "zh": {
+      "contribution": "Lean4Human 用固定下方彩虹的拱线模型表述猜想。拟提交的解答把这个模型的匹配计数对应到 Zhang 在 TrureTuring 固定版本中的定理。",
+      "credit": "档案抄录了 Hunter Hogan 的 OEIS 条目第 16 版猜想，并记载 Di Francesco、Golinelli 与 Guitter 的早期预测。后续 OEIS 条目将 Lean 证明署名给 Wenlin Zhang。",
+      "motivation": "该等式对第二对角线中的每个阶数给出精确计数，所数对象是缠绕数比交点数少四的连通半曲流。",
+      "statement": "在一条直线上依次放置 $2n$ 个顶点 $0,1,\\ldots,2n-1$。下方拱线采用固定的彩虹配对 $i\\leftrightarrow 2n-1-i$。在上方选取一个由互不交叉的拱线构成的完美匹配，使上下拱线合成一条闭环。这个匹配的缠绕数等于跨过中点的上方拱线数，即一端在 $0,\\ldots,n-1$、另一端在 $n,\\ldots,2n-1$ 的上方拱线数。\n\n对 $1\\le k\\le\\lfloor n/2\\rfloor$，令 $T(n,k)$ 为缠绕数等于 $2(k-1)+(n\\bmod 2)$ 的这类匹配数。第二对角线 $D_2(n)=T(n,\\lfloor n/2\\rfloor-1)$ 因此恰好计数缠绕数为 $n-4$ 的匹配。\n\n证明对每个整数 $n\\ge 4$，都有\n$$\nD_2(n)=\\frac{n^2+2n+(n\\bmod 2)-20}{2}.\n$$",
+      "title": "OEIS A400429 的半曲流第二对角线猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133433-BA9F-oeis-a400429-semi-meander-second-diagonal",
+  "review_scope": {
+    "boundary_cases": "At n equal to four the second diagonal first exists, with zero winding and count two. The remainder term covers both parities.",
+    "correspondence": {
+      "conclusion": "The number of connected upper matchings with winding n−4 equals the full second-diagonal polynomial expression divided by two.",
+      "correspondence": "Zero-based relabelling preserves the arch model, the second diagonal sets the winding, and the nonnegative even numerator gives the same value in natural arithmetic.",
+      "definitions": "The ordered vertices, upper perfect matching, lower rainbow, midpoint winding and one-loop condition have the same meaning in the frozen Lean model.",
+      "hypotheses": "All natural sizes n at least four are included. The two matching filters identify what is counted at each size.",
+      "reviewer": "site-review-jNcZM8AdYQ38TOAs34tlUtEaYlFWKNW_28cw_HNG230",
+      "scope": "The claim concerns the second diagonal of A400429, also called A400630. The next two diagonals have different winding deficits.",
+      "source_statement": "OEIS A400429 revision 16, FORMULA, states the second-diagonal conjecture as transcribed in the archive. The later OEIS entry preserves the formula."
+    },
+    "dependencies": "The frozen target imports Mathlib. The OEIS definitions and the elementary indexing and parity identities justify the source correspondence. The solution cites the pinned TrureTuring theorem.",
+    "domains": "Natural n indexes finite ordered sets, upper perfect matchings and their finite cardinality.",
+    "nonvacuity": "The size bound is inhabited and the OEIS table gives T(4,1) equal to two. Both filters apply to a finite family of mate maps.",
+    "preparer": "site-publication-86a7139283313e33f0d9a2f1ea79b2b7d7427f2a",
+    "reviewer": "site-review-jNcZM8AdYQ38TOAs34tlUtEaYlFWKNW_28cw_HNG230",
+    "source_sha256": "a7365d3863104787d3683143bcdfed561ebf83793d203e0ae31df26285ac440b",
+    "target_digest": "a2734b42ad25f85a67fc6391925cd7d815e1a57fcd9e91de6888d55d8bf86a10"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hunter Hogan"
+    ],
+    "locator": "OEIS A400429, revision 16, FORMULA, second diagonal. “Conjecture: D_2(n) = (n^2 + 2*n + n mod 2 - 20)/2, for n >= 4.” The entry defines the arch model in COMMENTS and the diagonal index in FORMULA.",
+    "path": "README.md",
+    "prior_credit": "Di Francesco, Golinelli and Guitter predicted the second-diagonal coefficient in their 1996 paper. Hunter Hogan’s OEIS A400429 revision 16 states the all-order conjecture. Wenlin Zhang’s TrureTuring formalization proves exactly this count in D5.S3.Combinatorics.SemiMeanderSecondDiagonal.result.",
+    "revision": "86a7139283313e33f0d9a2f1ea79b2b7d7427f2a",
+    "sha256": "a7365d3863104787d3683143bcdfed561ebf83793d203e0ae31df26285ac440b"
+  },
+  "source_digest": "a7365d3863104787d3683143bcdfed561ebf83793d203e0ae31df26285ac440b",
+  "sources": {
+    "README.md": {
+      "sha256": "a7365d3863104787d3683143bcdfed561ebf83793d203e0ae31df26285ac440b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Noncrossing upper arches on the ordered vertices. -/\nstructure HoganA400429.UpperMatching (n : ℕ) where\n  mate : Fin (2 * n) → Fin (2 * n)\n  mate_mate : ∀ x, mate (mate x) = x\n  mate_ne : ∀ x, mate x ≠ x\n  noncrossing : ∀ a b : Fin (2 * n), a.val < b.val →\n    b.val < (mate a).val → (mate a).val < (mate b).val → False\n\n/-- Count upper arches that cross the midpoint by their left vertices. -/\ndef HoganA400429.UpperMatching.winding {n : ℕ} (M : HoganA400429.UpperMatching n) : ℕ :=\n  (Finset.univ.filter fun x : Fin n =>\n    n ≤ (M.mate ⟨x.val, by have := x.isLt; omega⟩).val).card\n\n/-- All vertices are connected by upper arches and lower rainbow arches. -/\ndef HoganA400429.UpperMatching.oneLoop {n : ℕ} (M : HoganA400429.UpperMatching n) : Prop :=\n  ∀ x y : Fin (2 * n),\n    Relation.ReflTransGen (fun x y => M.mate x = y ∨ x.rev = y) x y\n\n/-- The exact second diagonal of OEIS A400429. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    Nat.card {M : {M : HoganA400429.UpperMatching n // M.winding = n - 4} // M.1.oneLoop} =\n      (n ^ 2 + 2 * n + n % 2 - 20) / 2\n",
+    "state": "preparing",
+    "target_digest": "a2734b42ad25f85a67fc6391925cd7d815e1a57fcd9e91de6888d55d8bf86a10"
+  },
+  "target_id": "proposition"
+}
