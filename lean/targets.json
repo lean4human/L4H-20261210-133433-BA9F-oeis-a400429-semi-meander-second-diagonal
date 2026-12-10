@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133433-BA9F-oeis-a400429-semi-meander-second-diagonal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Place $2n$ vertices $0,1,\\ldots,2n-1$ on a line in order. The lower arches form the fixed rainbow pairing $i\\leftrightarrow 2n-1-i$. Choose a noncrossing perfect matching of the vertices by upper arches whose union with the lower arches forms a single loop. Its winding number is the number of upper arches with one endpoint in $0,\\ldots,n-1$ and the other in $n,\\ldots,2n-1$.\n\nFor $1\\le k\\le\\lfloor n/2\\rfloor$, let $T(n,k)$ count these matchings with winding number $2(k-1)+(n\\bmod 2)$. The second diagonal $D_2(n)=T(n,\\lfloor n/2\\rfloor-1)$ thus counts exactly the matchings of winding number $n-4$.\n\nProve that for every integer $n\\ge 4$,\n$$\nD_2(n)=\\frac{n^2+2n+(n\\bmod 2)-20}{2}.\n$$",
+          "title": "OEIS A400429 conjecture on the second semi-meander diagonal",
+          "value": "The formula gives the exact connected semi-meander count at winding deficit four for every crossing number in its domain."
+        },
+        "zh": {
+          "statement": "在一条直线上依次放置 $2n$ 个顶点 $0,1,\\ldots,2n-1$。下方拱线采用固定的彩虹配对 $i\\leftrightarrow 2n-1-i$。在上方选取一个由互不交叉的拱线构成的完美匹配，使上下拱线合成一条闭环。这个匹配的缠绕数等于跨过中点的上方拱线数，即一端在 $0,\\ldots,n-1$、另一端在 $n,\\ldots,2n-1$ 的上方拱线数。\n\n对 $1\\le k\\le\\lfloor n/2\\rfloor$，令 $T(n,k)$ 为缠绕数等于 $2(k-1)+(n\\bmod 2)$ 的这类匹配数。第二对角线 $D_2(n)=T(n,\\lfloor n/2\\rfloor-1)$ 因此恰好计数缠绕数为 $n-4$ 的匹配。\n\n证明对每个整数 $n\\ge 4$，都有\n$$\nD_2(n)=\\frac{n^2+2n+(n\\bmod 2)-20}{2}.\n$$",
+          "title": "OEIS A400429 的半曲流第二对角线猜想",
+          "value": "该公式对定义域内的每个交点数，精确计数缠绕数比交点数少四的连通半曲流。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hunter Hogan"
+        ],
+        "locator": "OEIS A400429, revision 16, FORMULA, second diagonal. “Conjecture: D_2(n) = (n^2 + 2*n + n mod 2 - 20)/2, for n >= 4.” The entry defines the arch model in COMMENTS and the diagonal index in FORMULA.",
+        "path": "README.md",
+        "prior_credit": "Di Francesco, Golinelli and Guitter predicted the second-diagonal coefficient in their 1996 paper. Hunter Hogan’s OEIS A400429 revision 16 states the all-order conjecture. Wenlin Zhang’s TrureTuring formalization proves exactly this count in D5.S3.Combinatorics.SemiMeanderSecondDiagonal.result.",
+        "revision": "86a7139283313e33f0d9a2f1ea79b2b7d7427f2a",
+        "sha256": "a7365d3863104787d3683143bcdfed561ebf83793d203e0ae31df26285ac440b"
+      },
+      "state": "preparing",
+      "target_digest": "a2734b42ad25f85a67fc6391925cd7d815e1a57fcd9e91de6888d55d8bf86a10"
+    }
+  }
 }
